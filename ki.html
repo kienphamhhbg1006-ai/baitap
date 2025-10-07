@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Bảng điểm - Mô phỏng</title>
+<style>
+  /* Font & reset */
+  :root{
+    --nav-bg:#3a3a3a;
+    --card-bg:#e6f9fb;
+    --card-shadow: 0 8px 14px rgba(0,0,0,0.12);
+    --accent-green:#2f9e44;
+    --table-border:#bdbdbd;
+    --notice-yellow:#ffef66;
+    --support-cyan:#cfeef5;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: "Times New Roman", Georgia, serif;
+    background: #fff;
+    color:#222;
+  }
+
+  /* Top nav */
+  .top-nav{
+    background:var(--nav-bg);
+    color:#fff;
+    padding:18px 40px;
+    box-shadow: 0 2px 0 rgba(0,0,0,0.12);
+  }
+  .top-nav .container{
+    display:flex;
+    gap:36px;
+    max-width:1100px;
+    margin:0 auto;
+    align-items:center;
+  }
+  .top-nav a{
+    color:#fff;
+    text-decoration:none;
+    font-size:20px;
+    padding:0 6px;
+  }
+
+  /* Main container */
+  .page{
+    max-width:1100px;
+    margin:28px auto;
+    position:relative;
+    padding:0 18px;
+  }
+
+  /* Top small cards */
+  .cards{
+    display:flex;
+    gap:24px;
+    margin:16px 0 28px 0;
+    align-items:center;
+  }
+  .card{
+    background:var(--card-bg);
+    border-radius:12px;
+    padding:20px 30px;
+    min-width:180px;
+    text-align:center;
+    box-shadow: var(--card-shadow);
+    font-size:18px;
+  }
+  .card strong{display:block; font-size:22px; margin-top:6px; color:#21606b}
+
+  /* Right floating notice/support box */
+  .side-box{
+    position:absolute;
+    top:86px; /* adjust to match image */
+    right: -6px;
+    width:170px;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.18);
+    border:4px solid rgba(0,0,0,0.06);
+  }
+  .notice{
+    background:var(--notice-yellow);
+    padding:12px 10px;
+    font-weight:bold;
+    text-align:center;
+    border-bottom:4px solid rgba(0,0,0,0.06);
+    font-size:18px;
+  }
+  .support{
+    background:var(--support-cyan);
+    padding:26px 10px;
+    min-height:120px;
+    text-align:center;
+    font-size:18px;
+  }
+
+  /* Table area */
+  .table-wrap{
+    margin-top:18px;
+    padding-right:220px; /* leave space for the floating side box */
+  }
+  table.score{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:6px;
+    font-size:18px;
+  }
+  table.score thead th{
+    background:var(--accent-green);
+    color:#fff;
+    padding:14px 12px;
+    text-align:center;
+    font-size:20px;
+    border:4px solid #2b8a39; /* thick border effect */
+    box-shadow: 0 6px 0 rgba(0,0,0,0.03) inset;
+  }
+  table.score tbody td{
+    background:#f6f6f6;
+    padding:18px 12px;
+    text-align:center;
+    border:2px solid var(--table-border);
+  }
+  table.score tbody tr td:first-child{
+    text-align:left;
+    padding-left:28px;
+    font-weight:600;
+    background:#f8f8f8;
+  }
+
+  /* Rounded big white container effect for table area (like image) */
+  .table-container{
+    margin-top:8px;
+    padding:10px;
+  }
+
+  /* small responsive tweaks */
+  @media (max-width:820px){
+    .top-nav .container{justify-content:center}
+    .cards{flex-direction:column; align-items:stretch}
+    .side-box{position:static; width:100%; margin-top:16px}
+    .table-wrap{padding-right:0}
+  }
+</style>
+</head>
+<body>
+
+  <!-- nav -->
+  <header class="top-nav">
+    <div class="container">
+      <a href="#">Trang chủ</a>
+      <a href="#">Bảng điểm</a>
+      <a href="#">Liên hệ</a>
+    </div>
+  </header>
+
+  <main class="page">
+
+    <!-- top cards -->
+    <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+      <div style="flex:1;">
+        <div class="cards">
+          <div class="card">
+            <div>Sĩ số:</div>
+            <strong>40</strong>
+          </div>
+          <div class="card">
+            <div>Điểm cao:</div>
+            <strong>9.5</strong>
+          </div>
+          <div class="card">
+            <div>TB:</div>
+            <strong>7.2</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- side notice (visually on the right) -->
+      <div class="side-box" aria-hidden="true">
+        <div class="notice">Thông báo</div>
+        <div class="support">Hỗ trợ</div>
+      </div>
+    </div>
+
+    <!-- table -->
+    <div class="table-wrap">
+      <div class="table-container">
+        <table class="score" role="table" aria-label="Bảng điểm">
+          <thead>
+            <tr>
+              <th>Họ tên</th>
+              <th>Toán</th>
+              <th>Văn</th>
+              <th>Thể</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Nguyễn An</td>
+              <td>9</td>
+              <td>8</td>
+              <td>7</td>
+            </tr>
+            <tr>
+              <td>Trần Bình</td>
+              <td>6</td>
+              <td>7</td>
+              <td>8</td>
+            </tr>
+            <tr>
+              <td>Lê Cường</td>
+              <td>8</td>
+              <td>9</td>
+              <td>9</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+</body>
+</html>
